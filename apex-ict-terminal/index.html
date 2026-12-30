@@ -2882,8 +2882,7 @@ ${JSON.stringify(recentNotes, null, 2)}`;
       }
 
       async function fetchGeminiWithBackoff(payload, maxRetries = 5) {
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = '/api/coach';
         let delay = 1000;
         for (let attempt = 0; attempt <= maxRetries; attempt++) {
           try {
