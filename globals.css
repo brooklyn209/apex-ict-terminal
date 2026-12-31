@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-term-bg: var(--term-bg, #0a0e17);
+  --color-term-card: var(--term-card, #111827);
+  --color-term-elevated: var(--term-elevated, #162032);
+  --color-term-border: var(--term-border, #1f2937);
+  --color-term-border-strong: var(--term-border-strong, #334155);
+}
+
+:root {
+  color-scheme: dark;
+  --term-bg: #0a0e17;
+  --term-card: #111827;
+  --term-elevated: #162032;
+  --term-border: #1f2937;
+  --term-border-strong: #334155;
+  --term-accent: #3b82f6;
+  --term-accent-hover: #60a5fa;
+  --term-accent-soft: rgba(59, 130, 246, 0.16);
+  --term-accent-border: rgba(59, 130, 246, 0.45);
+}
+
+[data-theme="obsidian"] {
+  --term-bg: #05070b;
+  --term-card: #0c1018;
+  --term-elevated: #121826;
+  --term-border: #1b2232;
+  --term-border-strong: #2b3548;
+}
+
+[data-theme="midnight"] {
+  --term-bg: #070d1f;
+  --term-card: #0e1730;
+  --term-elevated: #152142;
+  --term-border: #1f2e56;
+  --term-border-strong: #314578;
+}
+
+[data-theme="slate"] {
+  --term-bg: #11161f;
+  --term-card: #19212e;
+  --term-elevated: #212b3c;
+  --term-border: #2a364a;
+  --term-border-strong: #3d4d66;
+}
+
+[data-accent="emerald"] {
+  --term-accent: #10b981;
+  --term-accent-hover: #34d399;
+  --term-accent-soft: rgba(16, 185, 129, 0.16);
+  --term-accent-border: rgba(16, 185, 129, 0.45);
+}
+
+[data-accent="amber"] {
+  --term-accent: #f59e0b;
+  --term-accent-hover: #fbbf24;
+  --term-accent-soft: rgba(245, 158, 11, 0.16);
+  --term-accent-border: rgba(245, 158, 11, 0.45);
+}
+
+[data-accent="violet"] {
+  --term-accent: #8b5cf6;
+  --term-accent-hover: #a78bfa;
+  --term-accent-soft: rgba(139, 92, 246, 0.16);
+  --term-accent-border: rgba(139, 92, 246, 0.45);
+}
+
+[data-accent="cyan"] {
+  --term-accent: #06b6d4;
+  --term-accent-hover: #22d3ee;
+  --term-accent-soft: rgba(6, 182, 212, 0.16);
+  --term-accent-border: rgba(6, 182, 212, 0.45);
+}
+
+html,
+body {
+  background-color: var(--term-bg);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nav-item-active {
+  background: linear-gradient(90deg, var(--term-accent-soft), rgba(59, 130, 246, 0.03));
+  border-color: var(--term-accent-border);
+  color: #ffffff;
+}
+
+.accent-btn {
+  background-color: var(--term-accent);
+}
+.accent-btn:hover {
+  background-color: var(--term-accent-hover);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark terminal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--term-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--term-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--term-border-strong);
+}
+
+/* 3D Flashcard Flip */
+.flip-perspective {
+  perspective: 1200px;
+}
+.flip-inner {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* Safe area bottom padding for mobile PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

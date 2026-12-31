@@ -1,0 +1,28 @@
+{
+  "name": "apex-ict-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 3000 -H 0.0.0.0",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/lib/analytics.test.ts src/lib/migration.test.ts src/lib/market/market.test.ts src/lib/indicators/ictEngine.test.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lightweight-charts": "^5.4.0",
+    "lucide-react": "^1.97.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

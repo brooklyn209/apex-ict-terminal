@@ -1,0 +1,8 @@
+{
+  "name": "APEX ICT Terminal",
+  "description": "ICT, SMC, and CRT trading terminal with trade journal, P&L calendar, weighted pre-trade checklist, risk calculator, 11-month study roadmap, live charts, setup scanner, MT5 webhook bridge, and AI Trade Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
