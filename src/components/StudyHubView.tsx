@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight, Shuffle } from 'lucide-react';
+import { StudyLibrary } from './StudyLibrary';
 import { DAILY_ROUTINE_STEPS, FLASHCARDS, PLAYBOOK_SECTIONS } from '@/data/seedData';
 import type { KillzoneStatusSnapshot } from '@/lib/killzones';
 import type {
@@ -131,6 +132,7 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
               { id: 'playbook', label: 'Strategy Playbook' },
               { id: 'flashcards', label: 'Flashcards' },
               { id: 'notes', label: 'Study Notes' },
+              { id: 'library', label: 'My Library & AI' },
             ] as const
           ).map((t) => (
             <button
@@ -739,6 +741,8 @@ export const StudyHubView: React.FC<StudyHubViewProps> = ({
       )}
 
       {/* SUB-TAB 4: PERSONAL STUDY NOTES */}
+      {subTab === 'library' && <StudyLibrary />}
+
       {subTab === 'notes' && (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <form

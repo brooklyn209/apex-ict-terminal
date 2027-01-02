@@ -9,7 +9,7 @@ export type TerminalTab =
   | 'alerts'
   | 'connectors';
 
-export type StudySubTab = 'roadmap' | 'playbook' | 'flashcards' | 'notes';
+export type StudySubTab = 'roadmap' | 'playbook' | 'flashcards' | 'notes' | 'library';
 
 export type TradeSide = 'Long' | 'Short';
 export type StrategyType = 'ICT' | 'SMC' | 'CRT' | 'JeaFx Hybrid';
